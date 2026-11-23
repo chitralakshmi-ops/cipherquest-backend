@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.routers import investigations
 
 app = FastAPI(title="CipherQuest API")
 
@@ -10,6 +12,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(investigations.router)
 
 
 @app.get("/health")
