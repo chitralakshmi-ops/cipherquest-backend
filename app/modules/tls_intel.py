@@ -165,7 +165,7 @@ def analyze(url: str) -> ModuleResult:
         findings.append(_finding(
             "Low",
             "Certificate issued very recently",
-            f"The certificate was issued {age_days} {unit} ago.",
+            "The certificate was issued today." if age_days == 0 else f"The certificate was issued {age_days} {unit} ago.",
             "Certificates issued shortly before a site appears are common in quickly assembled campaigns, though automatic renewal also gives long-established sites fresh certificates.",
         ))
 

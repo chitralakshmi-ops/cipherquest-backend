@@ -14,6 +14,7 @@ app.add_middleware(
 )
 
 app.include_router(investigations.router)
+app.include_router(investigations.public_router)
 
 
 @app.get("/health")

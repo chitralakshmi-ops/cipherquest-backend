@@ -22,6 +22,7 @@ UNAVAILABLE_TITLES = {
     "TLS certificate unavailable",
     "Redirect trace unavailable",
     "Reputation data unavailable",
+    "URL analysis unavailable",
 }
 
 ADVICE = {
