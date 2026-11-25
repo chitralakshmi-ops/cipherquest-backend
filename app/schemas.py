@@ -17,7 +17,7 @@ class ModuleResult(BaseModel):
     findings: list[Finding] = []
     data: dict[str, str] = {}
     available: bool = True
-
+    final_url: str | None = None
 
 class InvestigationRequest(BaseModel):
     url: str
