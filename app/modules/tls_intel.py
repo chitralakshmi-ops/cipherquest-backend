@@ -1,4 +1,5 @@
-﻿import ipaddress
+﻿import certifi
+import ipaddress
 import socket
 import ssl
 from datetime import datetime, timezone
@@ -17,7 +18,7 @@ def _finding(severity, title, body, why):
 
 
 def _fetch_once(host: str, port: int, verify: bool):
-    ctx = ssl.create_default_context()
+    ctx = ssl.create_default_context(cafile=certifi.where())
     if not verify:
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE
