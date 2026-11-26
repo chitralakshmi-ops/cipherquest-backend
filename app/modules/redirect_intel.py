@@ -163,14 +163,14 @@ def analyze(url: str) -> ModuleResult:
             "Chains that lead to a dead end often belong to campaigns that have already been taken down or rotated.",
         ))
 
-    if hops >= 3 and not too_many:
+    if hops >= 3 and not (too_many or loop):
         findings.append(_finding(
             "Medium",
             f"Long redirect chain ({hops} hops)",
             f"The link passes through {hops} redirects before reaching its destination.",
             "Redirect layering is commonly used to evade link scanners and obscure the true destination.",
         ))
-    elif hops == 2:
+    elif hops == 2 and not loop:
         findings.append(_finding(
             "Low",
             "Two-hop redirect chain",
