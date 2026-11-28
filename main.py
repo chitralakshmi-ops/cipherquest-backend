@@ -15,14 +15,21 @@ ORIGINS = [
     if o.strip()
 ]
 
-app = FastAPI(title="CipherQuest API")
+DOCS_ON = os.environ.get("ENABLE_DOCS") == "1"
+
+app = FastAPI(
+    title="CipherQuest API",
+    docs_url="/docs" if DOCS_ON else None,
+    redoc_url=None,
+    openapi_url="/openapi.json" if DOCS_ON else None,
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 app.include_router(investigations.router)

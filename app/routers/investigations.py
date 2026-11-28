@@ -7,9 +7,11 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from app.auth import get_current_user
 from app.db import supabase
 from app.orchestrator import run_investigation
+from app.ratelimit import RateLimiter
 from app.schemas import InvestigationRequest
 
 log = logging.getLogger("cipherquest")
+limiter = RateLimiter(max_calls=5, window_seconds=600)
 
 router = APIRouter(prefix="/investigations", tags=["investigations"])
 public_router = APIRouter(prefix="/reports", tags=["reports"])
@@ -141,7 +143,7 @@ def create_investigation(
         raise HTTPException(status_code=400, detail="URL must start with http:// or https://")
     if len(url) > 2000:
         raise HTTPException(status_code=400, detail="URL is too long")
-
+    limiter.check(user.id)
     row = {
         "investigation_code": make_code(),
         "owner_id": user.id,

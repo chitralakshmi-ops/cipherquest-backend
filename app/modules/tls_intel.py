@@ -9,6 +9,7 @@ from cryptography import x509
 from cryptography.x509.oid import NameOID
 
 from app.schemas import Finding, ModuleResult
+from app.modules.redirect_intel import _host_is_public
 
 TIMEOUT = 8
 
@@ -124,6 +125,13 @@ def analyze(url: str) -> ModuleResult:
         )
     except ValueError:
         pass
+
+    if _host_is_public(host) is False:
+        return ModuleResult(
+            module="tls",
+            available=False,
+            data={"Host": host, "Note": "Skipped: the host resolves to a non-public address"},
+        )
 
     problem = None
     try:

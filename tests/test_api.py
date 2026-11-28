@@ -140,3 +140,11 @@ def test_public_report_shape_and_privacy(client, monkeypatch):
     assert body["intelligence"]["dns"] == [{"key": "A records", "value": "1.2.3.4"}]
     assert "owner_id" not in body
     assert "id" not in body
+
+
+def test_rate_limit_applies_to_creation(client, as_user, monkeypatch):
+    from app.ratelimit import RateLimiter
+
+    monkeypatch.setattr(investigations, "limiter", RateLimiter(0, 60))
+    r = client.post("/investigations", json={"url": "https://example.com"})
+    assert r.status_code == 429

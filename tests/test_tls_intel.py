@@ -120,3 +120,15 @@ def test_ip_host_is_skipped():
 def test_validation_findings(problem, self_signed, title, severity):
     f = _validation_finding(problem, self_signed, "example.com")
     assert (f.title, f.severity) == (title, severity)
+
+
+def test_host_resolving_to_non_public_address_is_never_contacted(monkeypatch):
+    monkeypatch.setattr(tls_intel, "_host_is_public", lambda host: False)
+
+    def fail(*args, **kwargs):
+        raise AssertionError("must not connect")
+
+    monkeypatch.setattr(tls_intel, "_fetch", fail)
+    r = analyze("https://internal.example.com")
+    assert r.available is False
+    assert "non-public" in r.data["Note"]
